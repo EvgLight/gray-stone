@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Метод Серого Камня | Элитный Гайд</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0c;
+  --bg2:#111115;
+  --bg3:#1a1a1f;
+  --silver:#c9c9d4;
+  --silver-light:#e8e8f0;
+  --gold:#c9a96e;
+  --gold-light:#e4c98a;
+  --gold-dark:#8a7340;
+  --text:#f0f0f5;
+  --text2:#9a9aa8;
+  --grad-gold:linear-gradient(135deg,#8a7340 0%,#e4c98a 50%,#c9a96e 100%);
+  --grad-silver:linear-gradient(135deg,#6a6a78 0%,#e8e8f0 50%,#9a9aa8 100%);
+  --grad-dark:linear-gradient(180deg,#0a0a0c 0%,#1a1a22 50%,#0a0a0c 100%);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Montserrat',sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.02em}
+
+/* Background orbs — в сдержанной палитре */
+.orb{position:fixed;border-radius:50%;filter:blur(140px);opacity:.25;z-index:-1;pointer-events:none;animation:orbFloat 18s ease-in-out infinite}
+.orb1{width:700px;height:700px;background:#c9a96e;top:-250px;left:-250px}
+.orb2{width:600px;height:600px;background:#6a6a78;bottom:10%;right:-200px;animation-delay:-6s}
+.orb3{width:500px;height:500px;background:#8a7340;top:50%;left:40%;opacity:.15;animation-delay:-12s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-60px) scale(1.15)}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(60px);transition:all 1.2s cubic-bezier(.2,.8,.2,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.reveal-delay1{transition-delay:.15s}
+.reveal-delay2{transition-delay:.3s}
+.reveal-delay3{transition-delay:.45s}
+.reveal-delay4{transition-delay:.6s}
+
+/* Hero */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  padding:100px 20px;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('./stone.jpg');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  filter:brightness(0.35) contrast(1.1);
+  z-index:0;
+}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at center,transparent 0%,rgba(10,10,12,.7) 70%,rgba(10,10,12,.95) 100%);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 30%,rgba(201,169,110,.15) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 70%,rgba(106,106,120,.2) 0%,transparent 50%);
+  z-index:1;
+}
+.hero-content{
+  text-align:center;max-width:1000px;position:relative;z-index:2;
+  padding:70px 50px;
+  background:rgba(15,15,20,.55);
+  backdrop-filter:blur(25px);
+  border:1px solid rgba(201,169,110,.2);
+  border-radius:30px;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.6),
+    0 0 100px rgba(201,169,110,.1),
+    inset 0 1px 0 rgba(228,201,138,.2);
+  transform-style:preserve-3d;
+}
+.hero-badge{
+  display:inline-block;
+  padding:10px 25px;
+  background:var(--grad-gold);
+  border-radius:50px;
+  font-size:.85rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  color:#0a0a0c;
+  margin-bottom:30px;
+  box-shadow:0 10px 30px rgba(201,169,110,.4);
+}
+.hero h1{
+  font-size:clamp(3rem,8vw,7rem);
+  line-height:1;
+  margin-bottom:25px;
+  background:var(--grad-silver);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(232,232,240,.2));
+  letter-spacing:.02em;
+}
+.hero-subtitle{
+  font-size:clamp(1.1rem,2.5vw,1.6rem);
+  color:var(--silver);
+  font-weight:300;
+  margin-bottom:30px;
+  max-width:700px;margin-left:auto;margin-right:auto;
+}
+.hero-footer{
+  font-size:.9rem;text-transform:uppercase;letter-spacing:4px;
+  background:var(--grad-gold);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-weight:600;
+  padding-top:25px;
+  border-top:1px solid rgba(201,169,110,.3);
+  margin-top:20px;
+}
+
+/* Section titles */
+.section-title{
+  font-size:clamp(2.5rem,6vw,5rem);
+  text-align:center;
+  margin-bottom:20px;
+  background:var(--grad-silver);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(232,232,240,.15));
+  line-height:1.1;
+}
+.section-subtitle{
+  text-align:center;
+  color:var(--text2);
+  font-size:1.1rem;
+  margin-bottom:70px;
+  max-width:700px;margin-left:auto;margin-right:auto;
+}
+.divider{
+  width:120px;height:3px;
+  background:var(--grad-gold);
+  margin:30px auto 0;
+  border-radius:2px;
+  box-shadow:0 0 20px rgba(201,169,110,.6);
+}
+
+/* Essence */
+.essence{padding:120px 20px;position:relative}
+.essence-grid{max-width:1200px;margin:0 auto;display:grid;gap:25px}
+.essence-item{
+  background:linear-gradient(135deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.01) 100%);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(201,169,110,.15);
+  border-radius:20px;
+  padding:35px 40px;
+  position:relative;
+  overflow:hidden;
+  transition:all .5s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+.essence-item::before{
+  content:'';position:absolute;top:0;left:0;width:4px;height:100%;
+  background:var(--grad-gold);
+  box-shadow:0 0 20px rgba(201,169,110,.6);
+}
+.essence-item::after{
+  content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;
+  background:radial-gradient(circle,rgba(201,169,110,.08) 0%,transparent 70%);
+  opacity:0;transition:opacity .5s;
+}
+.essence-item:hover{
+  transform:translateY(-8px) scale(1.01);
+  border-color:rgba(201,169,110,.4);
+  box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 40px rgba(201,169,110,.15);
+}
+.essence-item:hover::after{opacity:1}
+.essence-item p{font-size:1.15rem;color:var(--silver-light);line-height:1.7;position:relative;z-index:2}
+.essence-highlight{
+  max-width:1200px;margin:50px auto 0;
+  padding:50px;
+  background:linear-gradient(135deg,rgba(201,169,110,.1) 0%,rgba(106,106,120,.1) 100%);
+  border:1px solid rgba(201,169,110,.3);
+  border-radius:25px;
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.5rem,3vw,2.2rem);
+  font-style:italic;
+  color:var(--silver-light);
+  box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 40px rgba(201,169,110,.1);
+  position:relative;
+}
+
+/* Rules */
+.rules{
+  padding:120px 20px;
+  background:
+    radial-gradient(ellipse at 30% 50%,rgba(201,169,110,.08) 0%,transparent 50%),
+    radial-gradient(ellipse at 70% 50%,rgba(106,106,120,.1) 0%,transparent 50%);
+}
+.rules-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px}
+.rule-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.01) 100%);
+  backdrop-filter:blur(15px);
+  border:1px solid rgba(201,169,110,.15);
+  border-radius:25px;
+  padding:45px 40px;
+  position:relative;
+  overflow:hidden;
+  transition:all .6s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 25px 50px rgba(0,0,0,.5);
+}
+.rule-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--grad-gold);
+  box-shadow:0 0 20px rgba(201,169,110,.8);
+}
+.rule-card::after{
+  content:'';position:absolute;bottom:-100px;right:-100px;width:250px;height:250px;
+  background:radial-gradient(circle,rgba(201,169,110,.15) 0%,transparent 70%);
+  border-radius:50%;
+  transition:all .6s;
+}
+.rule-card:hover{
+  transform:translateY(-15px) rotateX(3deg);
+  border-color:rgba(201,169,110,.4);
+  box-shadow:
+    0 40px 80px rgba(0,0,0,.6),
+    0 0 60px rgba(201,169,110,.2);
+}
+.rule-card:hover::after{bottom:-50px;right:-50px;transform:scale(1.5)}
+.rule-number{
+  position:absolute;top:20px;right:25px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:6rem;font-weight:700;
+  background:var(--grad-gold);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  opacity:.2;line-height:1;
+}
+.rule-title{
+  font-size:1.6rem;
+  margin-bottom:20px;
+  color:var(--silver-light);
+  position:relative;z-index:2;
+  text-shadow:0 0 20px rgba(201,169,110,.2);
+}
+.rule-text{color:var(--text2);font-size:1.05rem;line-height:1.8;position:relative;z-index:2}
+
+/* Scripts */
+.scripts{padding:120px 20px;position:relative}
+.scripts::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(201,169,110,.06) 0%,transparent 60%);
+  pointer-events:none;
+}
+.scripts-container{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px;position:relative;z-index:2}
+.script-row{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.01) 100%);
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(201,169,110,.15);
+  transition:all .4s;
+  box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+.script-row:hover{
+  border-color:rgba(201,169,110,.4);
+  box-shadow:0 25px 60px rgba(0,0,0,.5),0 0 40px rgba(201,169,110,.15);
+  transform:translateY(-5px);
+}
+.script-col{padding:30px 35px;position:relative}
+.script-manipulation{
+  background:linear-gradient(135deg,rgba(106,106,120,.15) 0%,rgba(106,106,120,.03) 100%);
+  border-right:1px solid rgba(201,169,110,.1);
+}
+.script-answer{
+  background:linear-gradient(135deg,rgba(201,169,110,.1) 0%,rgba(201,169,110,.02) 100%);
+  border-left:3px solid var(--gold);
+  box-shadow:inset 5px 0 20px rgba(201,169,110,.1);
+}
+.script-label{
+  display:block;
+  font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.script-manipulation .script-label{color:var(--silver)}
+.script-answer .script-label{color:var(--gold-light)}
+.script-manipulation p{color:var(--silver);font-style:italic;font-size:1.05rem;line-height:1.6}
+.script-answer p{color:var(--silver-light);font-weight:500;font-size:1.05rem;line-height:1.6}
+
+/* Marathon */
+.marathon{
+  padding:150px 20px;
+  position:relative;
+  overflow:hidden;
+}
+.marathon-bg{
+  position:absolute;inset:0;
+  background-image:url('./woman.jpg');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  filter:brightness(0.3) contrast(1.05);
+  z-index:0;
+}
+.marathon-bg::after{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 30% 50%,rgba(10,10,12,.7) 0%,transparent 60%),
+    linear-gradient(180deg,rgba(10,10,12,.9) 0%,rgba(10,10,12,.4) 50%,rgba(10,10,12,.9) 100%);
+}
+.marathon::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 50%,rgba(201,169,110,.15) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 50%,rgba(106,106,120,.1) 0%,transparent 50%);
+  z-index:1;
+}
+.marathon-card{
+  max-width:900px;margin:0 auto;
+  padding:70px 60px;
+  background:linear-gradient(145deg,rgba(20,20,28,.7) 0%,rgba(15,15,22,.85) 100%);
+  backdrop-filter:blur(25px);
+  border:1px solid rgba(201,169,110,.3);
+  border-radius:35px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  z-index:2;
+  box-shadow:
+    0 40px 100px rgba(0,0,0,.6),
+    0 0 80px rgba(201,169,110,.15),
+    inset 0 1px 0 rgba(228,201,138,.2);
+}
+.marathon-card::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:conic-gradient(from 0deg,transparent,rgba(201,169,110,.08),transparent,rgba(201,169,110,.05),transparent);
+  animation:rotate 15s linear infinite;
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.marathon-card>*{position:relative;z-index:2}
+.marathon h2{
+  font-size:clamp(2.5rem,5vw,4rem);
+  background:var(--grad-gold);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:30px;
+  filter:drop-shadow(0 0 30px rgba(201,169,110,.4));
+}
+.marathon-text{font-size:1.2rem;color:var(--silver);line-height:1.8;margin-bottom:25px}
+.marathon-quote{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,3.5vw,2.5rem);
+  font-style:italic;
+  background:var(--grad-silver);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin:30px 0;
+}
+.marathon-details{font-size:1.15rem;color:var(--silver-light);line-height:1.9;margin-bottom:50px;font-weight:400}
+.btn-elite{
+  display:inline-block;
+  padding:22px 60px;
+  font-family:'Montserrat',sans-serif;
+  font-size:1rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:#0a0a0c;
+  background:var(--grad-gold);
+  background-size:200% auto;
+  border:none;border-radius:60px;
+  cursor:pointer;text-decoration:none;
+  transition:all .5s;
+  box-shadow:
+    0 15px 40px rgba(201,169,110,.5),
+    0 0 60px rgba(201,169,110,.2);
+  position:relative;
+  overflow:hidden;
+}
+.btn-elite::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+  transition:left .6s;
+}
+.btn-elite:hover{
+  background-position:right center;
+  transform:translateY(-5px) scale(1.05);
+  box-shadow:
+    0 25px 60px rgba(201,169,110,.7),
+    0 0 80px rgba(201,169,110,.4);
+}
+.btn-elite:hover::before{left:100%}
+
+/* Floating particles — золотые и серебряные */
+.particles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.particle{
+  position:absolute;
+  width:3px;height:3px;
+  border-radius:50%;
+  animation:particleFloat 22s linear infinite;
+}
+@keyframes particleFloat{
+  0%{transform:translateY(100vh) translateX(0);opacity:0}
+  10%{opacity:.8}
+  90%{opacity:.8}
+  100%{transform:translateY(-100px) translateX(80px);opacity:0}
+}
+
+@media(max-width:768px){
+  .hero-content{padding:40px 25px}
+  .script-row{grid-template-columns:1fr}
+  .script-manipulation{border-right:none;border-bottom:1px solid rgba(201,169,110,.1)}
+  .marathon-card{padding:40px 25px}
+  .essence-highlight{padding:30px 20px}
+  .rule-card{padding:35px 25px}
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="particles" id="particles"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content reveal active">
+    <div class="hero-badge">✦ Практическое руководство </div>
+    <h1>Метод Серого Камня</h1>
+    <p class="hero-subtitle">Как общаться с бывшим, чтобы он перестал вытягивать вашу энергию.</p>
+    <div class="hero-footer">Практическое руководство по установлению границ.</div>
+  </div>
+</section>
+
+<!-- ESSENCE -->
+<section class="essence">
+  <h2 class="section-title reveal">Суть Метода Серого Камня</h2>
+  <div class="divider reveal"></div>
+  <div class="essence-grid" style="margin-top:60px">
+    <div class="essence-item reveal">
+      <p>Метод Серого Камня — это стратегия эмоциональной недоступности.</p>
+    </div>
+    <div class="essence-item reveal reveal-delay1">
+      <p>Вы позиционируете себя настолько скучным, предсказуемым и нейтральным в общении, что манипулятор теряет интерес.</p>
+    </div>
+    <div class="essence-item reveal reveal-delay2">
+      <p>Нарциссы и манипуляторы охотятся за вашими эмоциональными реакциями.</p>
+    </div>
+    <div class="essence-item reveal reveal-delay3">
+      <p>Им нужны драма, конфликт, ваши слезы, гнев и оправдания. Любая ваша реакция выгодна им.</p>
+    </div>
+    <div class="essence-item reveal reveal-delay4">
+      <p>Когда вы перестаете давать им эту энергию, вы становитесь для них "серым камнем" — неинтересным, незаметным и неприметным.</p>
+    </div>
+  </div>
+  <div class="essence-highlight reveal">
+    Ваша задача — стать настолько скучным, инертным и безэмоциональным, чтобы он больше не хотел дергать вас за ниточки. Вы должны стать серым камнем.
+  </div>
+</section>
+
+<!-- RULES -->
+<section class="rules">
+  <h2 class="section-title reveal">4 Железных Правила</h2>
+  <div class="divider reveal"></div>
+  <div class="rules-grid" style="margin-top:60px">
+    <div class="rule-card reveal">
+      <div class="rule-number">01</div>
+      <h3 class="rule-title">Информационная сухость</h3>
+      <p class="rule-text">Отвечайте односложно: «Да», «Нет», «Понятно». Только сухие факты.</p>
+    </div>
+    <div class="rule-card reveal reveal-delay1">
+      <div class="rule-number">02</div>
+      <h3 class="rule-title">Никаких встречных вопросов</h3>
+      <p class="rule-text">Не спрашивайте «Почему?». Вопрос — это приглашение к диалогу. Камень не ведет диалогов.</p>
+    </div>
+    <div class="rule-card reveal reveal-delay2">
+      <div class="rule-number">03</div>
+      <h3 class="rule-title">Никаких мгновенных реакций</h3>
+      <p class="rule-text">Не отвечайте моментально. Дайте сообщению «осесть». Ваше время принадлежит вам.</p>
+    </div>
+    <div class="rule-card reveal reveal-delay3">
+      <div class="rule-number">04</div>
+      <h3 class="rule-title">Полное спокойствие перед лицом провокации</h3>
+      <p class="rule-text">Если он манипулирует, игнорируйте свои эмоции. Отвечайте только на конструктив или молчите.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPTS -->
+<section class="scripts">
+  <h2 class="section-title reveal">Практика — Скрипты:<br>Копируй и Вставляй</h2>
+  <div class="divider reveal"></div>
+  <div class="scripts-container" style="margin-top:60px">
+    <div class="script-row reveal">
+      <div class="script-col script-manipulation">
+        <span class="script-label">Манипуляция (ОН пишет)</span>
+        <p>Ты вообще не думаешь о ребенке, занимаешься только своими делами!</p>
+      </div>
+      <div class="script-col script-answer">
+        <span class="script-label">Серый Камень (ВЫ отвечаете)</span>
+        <p>Я заберу ребенка в 18:00. Буду ждать у входа.</p>
+      </div>
+    </div>
+    <div class="script-row reveal reveal-delay1">
+      <div class="script-col script-manipulation">
+        <span class="script-label">Манипуляция (ОН пишет)</span>
+        <p>Я так скучаю. Может, поговорим нормально?</p>
+      </div>
+      <div class="script-col script-answer">
+        <span class="script-label">Серый Камень (ВЫ отвечаете)</span>
+        <p>Нам не о чем говорить. Финансовые вопросы обсуждаем письменно.</p>
+      </div>
+    </div>
+    <div class="script-row reveal reveal-delay2">
+      <div class="script-col script-manipulation">
+        <span class="script-label">Манипуляция (ОН пишет)</span>
+        <p>Ты без меня ничего не можешь!, «Ты все еще одна? Кому ты нужна?»</p>
+      </div>
+      <div class="script-col script-answer">
+        <span class="script-label">Серый Камень (ВЫ отвечаете)</span>
+        <p>Это не тема для обсуждения. Silence. Не отвечайте на оскорбления.</p>
+      </div>
+    </div>
+    <div class="script-row reveal reveal-delay3">
+      <div class="script-col script-manipulation">
+        <span class="script-label">Манипуляция (ОН пишет)</span>
+        <p>Ты не даешь мне видеться с ребенком.</p>
+      </div>
+      <div class="script-col script-answer">
+        <span class="script-label">Серый Камень (ВЫ отвечаете)</span>
+        <p>Мы можем установить дни и время для контакта с ребенком.</p>
+      </div>
+    </div>
+    <div class="script-row reveal">
+      <div class="script-col script-manipulation">
+        <span class="script-label">Манипуляция (ОН пишет)</span>
+        <p>После всего, что я для тебя сделал...</p>
+      </div>
+      <div class="script-col script-answer">
+        <span class="script-label">Серый Камень (ВЫ отвечаете)</span>
+        <p>Я понимаю.</p>
+      </div>
+    </div>
+    <div class="script-row reveal reveal-delay1">
+      <div class="script-col script-manipulation">
+        <span class="script-label">Манипуляция (ОН пишет)</span>
+        <p>Я заберу свои вещи в эти выходные. Ты будешь дома?</p>
+      </div>
+      <div class="script-col script-answer">
+        <span class="script-label">Серый Камень (ВЫ отвечаете)</span>
+        <p>Укажите дату и время приезда, я подготовлю их у двери.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARATHON -->
+<section class="marathon">
+  <div class="marathon-bg"></div>
+  <div class="marathon-card reveal">
+    <h2>Ты Остановила Потерю Энергии</h2>
+    <p class="marathon-text">Метод Серого Камня — это щит. Ты перестала сливать энергию в прошлые отношения. Но защита — это лишь первый шаг.</p>
+    <span class="marathon-quote">«Теперь время вернуть себя»</span>
+    <p class="marathon-details">
+      14-дневный марафон «Точка Возврата» — это твой путь к внутренней силе, росту самооценки и жизни, свободной от прошлого.
+      <br><br>
+      Вернем энергию. Соберем себя заново. Построим новую счастливую реальность.
+    </p>
+    <a href="#" class="btn-elite">Присоединиться к Марафону</a>
+  </div>
+</section>
+
+<script>
+// Scroll reveal
+function reveal(){
+  document.querySelectorAll('.reveal').forEach(el=>{
+    const top=el.getBoundingClientRect().top;
+    if(top<window.innerHeight-80) el.classList.add('active');
+  });
+}
+window.addEventListener('scroll',reveal);
+reveal();
+
+// Particles — золотые и серебряные
+const pc=document.getElementById('particles');
+const colors=['#c9a96e','#e4c98a','#9a9aa8','#e8e8f0','#8a7340'];
+for(let i=0;i<25;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDelay=Math.random()*22+'s';
+  p.style.animationDuration=(18+Math.random()*15)+'s';
+  const c=colors[Math.floor(Math.random()*colors.length)];
+  p.style.background=c;
+  p.style.boxShadow=`0 0 8px ${c}`;
+  p.style.width=p.style.height=(2+Math.random()*3)+'px';
+  pc.appendChild(p);
+}
+
+// 3D tilt
+document.querySelectorAll('.rule-card,.essence-item').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left-r.width/2)/r.width;
+    const y=(e.clientY-r.top-r.height/2)/r.height;
+    card.style.transform=`perspective(1000px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-8px) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='';
+  });
+});
+</script>
+</body>
+</html>
+
